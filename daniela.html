@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Una preguntita... 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #f472b6;
+    --pink-deep: #ec4899;
+    --pink-light: #fce7f3;
+    --wine: #831843;
+    --soft: #fdf2f8;
+    --gray: #6b7280;
+    --white: #ffffff;
+    --card: #fff7fb;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--soft);
+    background-image: radial-gradient(circle, #f9a8d4 1px, transparent 1px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-x: hidden;
+  }
+
+  /* Floating background emojis */
+  .bg-floats {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .float-emoji {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: floatUp linear infinite;
+    opacity: 0.18;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.18; }
+    90%  { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(244, 114, 182, 0.18), 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    animation: cardIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Screen transitions */
+  .screen { display: none; animation: fadeSlide 0.45s ease both; }
+  .screen.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Typography */
+  .emoji-big { font-size: 4.5rem; display: block; margin-bottom: 1rem; animation: bounce 1.6s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  h1 { font-size: 1.6rem; font-weight: 900; color: var(--wine); line-height: 1.3; margin-bottom: 0.5rem; }
+  .subtitle { font-size: 0.9rem; color: #be185d; margin-bottom: 1.8rem; font-weight: 600; }
+  .note { font-size: 0.82rem; color: var(--gray); margin-top: 0.4rem; }
+
+  /* Buttons */
+  .btn-yes {
+    background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    box-shadow: 0 4px 20px rgba(236,72,153,0.35);
+    transition: transform 0.15s;
+  }
+  .btn-yes:hover { transform: scale(1.05); }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.06); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.04); }
+    56%     { transform: scale(1); }
+  }
+
+  .btn-no {
+    background: #e5e7eb;
+    color: #374151;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+    z-index: 100;
+  }
+  .btn-no.escaped {
+    position: fixed;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1.4rem;
+    box-shadow: 0 4px 16px rgba(236,72,153,0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(236,72,153,0.4); }
+
+  .btn-copy {
+    background: var(--wine);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1.4rem;
+    box-shadow: 0 4px 16px rgba(131,24,67,0.25);
+    transition: transform 0.15s;
+  }
+  .btn-copy:hover { transform: translateY(-2px); }
+
+  /* Screen 1 - button row */
+  .btn-row { display: flex; gap: 1rem; justify-content: center; margin-top: 1.6rem; position: relative; }
+
+  /* Confetti */
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Screen 3 - Form */
+  .form-group { text-align: left; margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--wine); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select {
+    width: 100%;
+    border: 2px solid #fce7f3;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: 'Nunito', sans-serif;
+    color: #374151;
+    background: var(--card);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: auto;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--pink); }
+  .form-icons { font-size: 2rem; margin-bottom: 0.8rem; }
+
+  /* Screen 4 - Food grid */
+  .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.2rem 0; }
+  .food-card {
+    background: var(--card);
+    border: 2.5px solid #fce7f3;
+    border-radius: 16px;
+    padding: 0.9rem 0.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    user-select: none;
+  }
+  .food-card:hover { transform: scale(1.04); }
+  .food-card.selected {
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 3px rgba(236,72,153,0.15);
+    background: var(--pink-light);
+  }
+  .food-card .food-emoji { font-size: 2rem; display: block; }
+  .food-card .food-name { font-size: 0.78rem; font-weight: 700; color: var(--wine); margin-top: 0.3rem; }
+
+  /* Screen 5 - Summary */
+  .summary-card {
+    background: var(--card);
+    border: 2px dashed #f9a8d4;
+    border-radius: 20px;
+    padding: 1.2rem;
+    text-align: left;
+    margin: 1.2rem 0;
+    position: relative;
+  }
+  .polaroid {
+    position: absolute;
+    top: -14px; right: -10px;
+    background: white;
+    border: 3px solid #fce7f3;
+    border-radius: 4px;
+    padding: 4px 4px 2px;
+    font-size: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: rotate(8deg);
+  }
+  .detail-row { margin-bottom: 0.6rem; }
+  .detail-label { font-size: 0.7rem; font-weight: 900; color: var(--pink-deep); letter-spacing: 0.08em; text-transform: uppercase; }
+  .detail-val { font-size: 0.95rem; font-weight: 700; color: #1f2937; }
+  .postdata { font-size: 0.78rem; color: var(--gray); margin-top: 0.8rem; font-style: italic; }
+
+  .copied-toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: var(--wine); color: white;
+    padding: 0.6rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 999;
+    animation: toastIn 0.3s ease both;
+  }
+  @keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(10px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- Floating bg emojis -->
+<div class="bg-floats" id="bgFloats"></div>
+
+<!-- Confetti container -->
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<div class="card">
+
+  <!-- SCREEN 1: La Pregunta -->
+  <div class="screen active" id="screen1">
+    <span class="emoji-big">💌</span>
+    <h1>¿Quieres salir en una cita conmigo, Daniela? 🥺</h1>
+    <p class="note">elige sabiamente...</p>
+    <div class="btn-row">
+      <button class="btn-yes" onclick="goToScreen2()">Sí 💖</button>
+      <button class="btn-no" id="btnNo" onmouseenter="escapeButton(event)" ontouchstart="escapeButton(event)">No 🙅</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Confirmación -->
+  <div class="screen" id="screen2">
+    <span class="emoji-big" style="animation:none; font-size:3.5rem;">🎉💖🎊</span>
+    <h1>¿¿¿DIJISTE QUE SÍ??? 💖</h1>
+    <p class="subtitle" style="margin-top:0.6rem;">ok, actuando normal, actuando normal...</p>
+    <button class="btn-next" onclick="goToScreen3()">ok ok, ¿qué sigue? →</button>
+  </div>
+
+  <!-- SCREEN 3: Formulario -->
+  <div class="screen" id="screen3">
+    <div class="form-icons">📅 ⏰</div>
+    <h1 style="font-size:1.35rem;">A ver... ¿cuándo estás libre, esposita?</h1>
+    <br/>
+    <div class="form-group">
+      <label>📆 Elige un día</label>
+      <input type="date" id="dateInput" />
+    </div>
+    <div class="form-group">
+      <label>⏰ ¿A qué hora?</label>
+      <select id="timeInput">
+        <option value="">— elige una hora —</option>
+        <option value="5:00 PM">5:00 PM – hora de cenar con los abuelitos 👵👴</option>
+        <option value="7:00 PM">7:00 PM – ya me dio hambre de solo pensarlo</option>
+        <option value="9:00 PM">9:00 PM – plan nocturno chill 🌙</option>
+      </select>
+    </div>
+    <button class="btn-next" onclick="goToScreen4()">siguiente →</button>
+  </div>
+
+  <!-- SCREEN 4: Comida -->
+  <div class="screen" id="screen4">
+    <h1 style="font-size:1.4rem;">¿Qué se te antoja comer? 🍕✨</h1>
+    <p class="note">(puedes elegir más de una opción, por si acaso)</p>
+    <div class="food-grid" id="foodGrid">
+      <div class="food-card" onclick="toggleFood(this,'Pizza')">
+        <span class="food-emoji">🍕</span>
+        <div class="food-name">Pizza</div>
+      </div>
+      <div class="food-card" onclick="toggleFood(this,'Sushi')">
+        <span class="food-emoji">🍣</span>
+        <div class="food-name">Sushi</div>
+      </div>
+      <div class="food-card" onclick="toggleFood(this,'Hamburguesas')">
+        <span class="food-emoji">🍔</span>
+        <div class="food-name">Hamburguesas</div>
+      </div>
+      <div class="food-card" onclick="toggleFood(this,'Pasta')">
+        <span class="food-emoji">🍝</span>
+        <div class="food-name">Pasta</div>
+      </div>
+      <div class="food-card" onclick="toggleFood(this,'Tacos')">
+        <span class="food-emoji">🌮</span>
+        <div class="food-name">Tacos</div>
+      </div>
+      <div class="food-card" onclick="toggleFood(this,'Ramen')">
+        <span class="food-emoji">🍜</span>
+        <div class="food-name">Ramen</div>
+      </div>
+    </div>
+    <button class="btn-next" onclick="goToScreen5()">¿listo? →</button>
+  </div>
+
+  <!-- SCREEN 5: Resumen -->
+  <div class="screen" id="screen5">
+    <h1 style="color:#be185d; font-size:1.45rem;">¡Tenemos una cita, mi amor! 💌</h1>
+    <p class="subtitle">excelente servicio. fingiendo que no me estoy muriendo de la emoción rn 🥲</p>
+
+    <div class="summary-card">
+      <div class="polaroid">❤️</div>
+      <div class="detail-row">
+        <div class="detail-label">Cuándo</div>
+        <div class="detail-val" id="summaryDate">—</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">A las</div>
+        <div class="detail-val" id="summaryTime">—</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Menú</div>
+        <div class="detail-val" id="summaryFood">—</div>
+      </div>
+    </div>
+
+    <p class="postdata">p.d. la gente normal manda un WhatsApp...<br/>yo te hice una página web. De nada.<br/>Atentamente: Nicolas. 🫶</p>
+
+    <button class="btn-copy" onclick="copyPlan()">📋 Copiar plan y mandárselo a Nicolas</button>
+  </div>
+
+</div>
+
+<script>
+  // --- State ---
+  let selectedDate = '';
+  let selectedTime = '';
+  let selectedFoods = [];
+
+  // --- Floating bg emojis ---
+  const floatEmojis = ['💖','✨','🌸','💕','⭐','🌷','💝','🦋','🌼','💞'];
+  const bg = document.getElementById('bgFloats');
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 14) + 's';
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    bg.appendChild(el);
+  }
+
+  // --- Screen navigation ---
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const s = document.getElementById(id);
+    s.classList.remove('active');
+    void s.offsetWidth; // reflow to re-trigger animation
+    s.classList.add('active');
+  }
+
+  function goToScreen2() { launchConfetti(); showScreen('screen2'); }
+  function goToScreen3() { showScreen('screen3'); }
+
+  function goToScreen4() {
+    const d = document.getElementById('dateInput').value;
+    const t = document.getElementById('timeInput').value;
+    if (!d || !t) {
+      alert('¡Completa los dos campos, esposita! 🥺');
+      return;
+    }
+    selectedDate = d;
+    selectedTime = t;
+    showScreen('screen4');
+  }
+
+  function goToScreen5() {
+    if (selectedFoods.length === 0) {
+      alert('¡Elige al menos una opción de comida! 🍕');
+      return;
+    }
+    // Format date nicely
+    const [y, m, d] = selectedDate.split('-').map(Number);
+    const dateObj = new Date(y, m - 1, d);
+    const days = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const niceDate = `${days[dateObj.getDay()]}, ${d} de ${months[m-1]} de ${y}`;
+
+    document.getElementById('summaryDate').textContent = niceDate;
+    document.getElementById('summaryTime').textContent = selectedTime;
+    document.getElementById('summaryFood').textContent = selectedFoods.join(', ');
+    showScreen('screen5');
+  }
+
+  // --- No button escape ---
+  const btnNo = document.getElementById('btnNo');
+
+  function escapeButton(e) {
+    e.preventDefault();
+    const margin = 20;
+    const bw = btnNo.offsetWidth;
+    const bh = btnNo.offsetHeight;
+
+    if (!btnNo.classList.contains('escaped')) {
+      const rect = btnNo.getBoundingClientRect();
+      btnNo.style.left = rect.left + 'px';
+      btnNo.style.top = rect.top + 'px';
+      btnNo.classList.add('escaped');
+    }
+
+    const maxX = window.innerWidth - bw - margin;
+    const maxY = window.innerHeight - bh - margin;
+    const newX = Math.random() * maxX + margin;
+    const newY = Math.random() * maxY + margin;
+    btnNo.style.left = newX + 'px';
+    btnNo.style.top = newY + 'px';
+  }
+
+  // --- Food selection ---
+  function toggleFood(el, name) {
+    el.classList.toggle('selected');
+    if (el.classList.contains('selected')) {
+      selectedFoods.push(name);
+    } else {
+      selectedFoods = selectedFoods.filter(f => f !== name);
+    }
+  }
+
+  // --- Confetti ---
+  function launchConfetti() {
+    const wrap = document.getElementById('confettiWrap');
+    wrap.innerHTML = '';
+    const colors = ['#f472b6','#ec4899','#fbbf24','#34d399','#60a5fa','#a78bfa','#fb7185'];
+    for (let i = 0; i < 90; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.top = '-20px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+      piece.style.animationDelay = (Math.random() * 1.5) + 's';
+      wrap.appendChild(piece);
+    }
+    setTimeout(() => wrap.innerHTML = '', 6000);
+  }
+
+  // --- Copy plan ---
+  function copyPlan() {
+    const dateText = document.getElementById('summaryDate').textContent;
+    const timeText = document.getElementById('summaryTime').textContent;
+    const foodText = document.getElementById('summaryFood').textContent;
+    const text = `¡Hola Nicolas! 💖 Confirmada nuestra cita el ${dateText} a las ${timeText} para comer ${foodText}. ¡Te amo!`;
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.createElement('div');
+      toast.className = 'copied-toast';
+      toast.textContent = '✅ ¡Copiado! Mándaselo a Nicolas 💌';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    });
+  }
+</script>
+</body>
+</html>
